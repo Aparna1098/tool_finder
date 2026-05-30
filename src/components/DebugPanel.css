@@ -1,0 +1,257 @@
+/* ─── DEBUG PANEL ──────────────────────────────────────────────────────────── */
+/* Dark theme is intentional — the panel signals "developer mode" visually.   */
+/* Score bars and active tabs use purple (#9b7fff) to connect to the app's    */
+/* accent color, making it feel like one system rather than two separate apps. */
+
+/* Visual separator that makes the debug panel clearly distinct */
+.debug-panel-wrap {
+  margin-top: 8px;
+  border-top: 2px dashed var(--border);
+  padding-top: 16px;
+}
+
+.debug-panel-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.debug-panel {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  animation: fadeUp 0.3s ease;
+}
+
+.debug-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid #313244;
+}
+
+.debug-title {
+  font-weight: 700;
+  font-size: 12px;
+  color: #f38ba8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.debug-subtitle {
+  font-size: 11px;
+  color: #6c7086;
+}
+
+/* ─── TABS ─────────────────────────────────────────────────────────────────── */
+
+.debug-tabs {
+  display: flex;
+  border-bottom: 1px solid #313244;
+  background: #181825;
+}
+
+.debug-tab {
+  background: none;
+  border: none;
+  color: #6c7086;
+  font-size: 11.5px;
+  font-family: inherit;
+  padding: 9px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
+.debug-tab:hover {
+  color: #cdd6f4;
+  background: #1e1e2e;
+}
+
+/* Changed from Catppuccin blue → purple to match app accent */
+.debug-tab.active {
+  color: #9b7fff;
+  border-bottom-color: #9b7fff;
+  background: #1e1e2e;
+}
+
+.debug-tab:focus-visible {
+  outline: 2px solid #9b7fff;
+  outline-offset: -2px;
+}
+
+/* ─── BODY ─────────────────────────────────────────────────────────────────── */
+
+.debug-body {
+  padding: 16px 18px;
+  min-height: 120px;
+}
+
+.debug-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Changed from Catppuccin blue → purple */
+.debug-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9b7fff;
+  margin-bottom: 4px;
+}
+
+.debug-empty {
+  color: #6c7086;
+  font-style: italic;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ─── INPUTS TAB ───────────────────────────────────────────────────────────── */
+
+.debug-pre {
+  background: #11111b;
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: #a6e3a1;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-x: auto;
+  margin: 0;
+}
+
+/* ─── ELIMINATED TAB ───────────────────────────────────────────────────────── */
+
+.debug-eliminated-item {
+  background: #11111b;
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.debug-tool-name {
+  font-weight: 700;
+  color: #f38ba8;
+}
+
+.debug-constraint-id {
+  font-size: 11px;
+  color: #fab387;
+  font-style: italic;
+}
+
+.debug-reason {
+  font-size: 12px;
+  color: #bac2de;
+  line-height: 1.5;
+  width: 100%;
+  margin: 4px 0 0;
+}
+
+/* ─── SCORES TAB ───────────────────────────────────────────────────────────── */
+
+.debug-score-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.debug-score-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.debug-score-rank {
+  font-size: 11px;
+  color: #6c7086;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.debug-score-name {
+  font-weight: 700;
+  color: #cdd6f4;
+  flex: 1;
+}
+
+.debug-score-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a6e3a1;
+  width: 30px;
+  text-align: right;
+}
+
+.debug-score-bar-bg {
+  height: 4px;
+  background: #313244;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+/* Changed from Catppuccin blue (#89b4fa) → purple (#9b7fff) */
+.debug-score-bar-fill {
+  height: 100%;
+  background: #9b7fff;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* ─── LOG TAB ──────────────────────────────────────────────────────────────── */
+
+.debug-log {
+  list-style: none;
+  padding: 10px 12px;
+  margin: 0;
+  background: #11111b;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.debug-log li {
+  padding-left: 14px;
+  position: relative;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.debug-log li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #6c7086;
+}
+
+.log-positive {
+  color: #a6e3a1;
+}
+
+.log-negative {
+  color: #f38ba8;
+}
+
+.log-neutral {
+  color: #bac2de;
+}

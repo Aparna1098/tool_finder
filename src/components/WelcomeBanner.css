@@ -1,0 +1,38 @@
+.welcome-banner {
+  background: var(--accent);
+  color: white;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.welcome-product {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.welcome-sep {
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.welcome-tagline {
+  font-size: 12px;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .welcome-banner {
+    padding: 9px 16px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .welcome-tagline {
+    font-size: 11.5px;
+  }
+}
